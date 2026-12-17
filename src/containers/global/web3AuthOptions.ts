@@ -10,6 +10,15 @@ import {
 } from "@web3auth/modal";
 import type { ENV_TYPE, GlobalState } from "./types";
 
+// Web3Auth v11 sends this logo to its server when an email code is requested,
+// and the server rejects anything that is not a public https URL. A local dev
+// server (http://localhost) therefore uses the copy on the Filedgr web app.
+const LOGO_URL = `${
+  window.location.protocol === "https:"
+    ? window.location.origin
+    : "https://app.filedgr.network"
+}/filedgr-owl.png`;
+
 const twinData = JSONFile as GlobalState["data"];
 
 /** Web3Auth options for a template environment. */
@@ -40,6 +49,15 @@ export const web3AuthOptionsForEnv = (
       : WEB3AUTH_NETWORK.SAPPHIRE_DEVNET,
     chains: [chainConfig],
     defaultChainId: chainConfig.chainId,
+    uiConfig: {
+      // Without these the modal shows the old owl set in the Web3Auth dashboard.
+      logoLight: LOGO_URL,
+      logoDark: LOGO_URL,
+      theme: {
+        primary: "#1B9A85",
+        onPrimary: "#FFFFFF",
+      },
+    },
     // Google + Email, shared with the other Filedgr apps.
     modalConfig: FILEDGR_MODAL_CONFIG,
   };
@@ -49,7 +67,7 @@ export const web3AuthOptionsForEnv = (
  * `buildOptions` for the core provider: options for the environment in
  * src/json/ledger.json. Module-level (a stable identity) because the core
  * provider initializes once per `buildOptions`. The theme argument the core
- * passes is ignored — the modal keeps Web3Auth's default look.
+ * passes is ignored — the modal stays in Web3Auth's default mode.
  */
 export const buildWeb3AuthOptions = (): Web3AuthOptions =>
   web3AuthOptionsForEnv(twinData?.env);
