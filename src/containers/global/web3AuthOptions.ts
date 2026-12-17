@@ -1,7 +1,8 @@
-// Artech's Web3Auth (v10) configuration, injected into the shared
+// Artech's Web3Auth (v11) configuration, injected into the shared
 // @filedgr/web-core/auth provider via its `buildOptions` prop.
 import JSONFile from "@/json/ledger.json";
 import { getClientIdForEnv } from "@/shared/utils/envHelper";
+import { FILEDGR_MODAL_CONFIG } from "@filedgr/web-core/auth";
 import {
   CHAIN_NAMESPACES,
   WEB3AUTH_NETWORK,
@@ -39,6 +40,8 @@ export const web3AuthOptionsForEnv = (
       : WEB3AUTH_NETWORK.SAPPHIRE_DEVNET,
     chains: [chainConfig],
     defaultChainId: chainConfig.chainId,
+    // Google + Email, shared with the other Filedgr apps.
+    modalConfig: FILEDGR_MODAL_CONFIG,
   };
 };
 
