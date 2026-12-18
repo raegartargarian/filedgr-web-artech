@@ -28,8 +28,9 @@ describe("fixtures", () => {
     const cid = fixtureAttachments[0].files![0].cid!;
     expect(getIPFSIMGAddr(cid)).toBe(getFixtureFileUrl(cid));
     expect(getIPFSIMGAddrPrivate(cid)).toBe(getFixtureFileUrl(cid));
-    expect(getIPFSIMGAddr("bafy123")).toMatch(
-      /^https:\/\/bafy123\.ipfs\.pub\./
+    // ledger.json is DEVELOPMENT, which reads public files from the path-style gateway.
+    expect(getIPFSIMGAddr("bafy123")).toBe(
+      "https://ipfs.filedgr.network/ipfs/bafy123"
     );
     expect(getFixtureFileUrl("bafy123")).toBeUndefined();
   });
