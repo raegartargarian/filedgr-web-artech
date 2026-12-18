@@ -5,6 +5,7 @@ import { ProofOfReserveAttachmentsPage } from "./containers/attachments/loadable
 import { DashboardPage } from "./containers/dashboard/loadable";
 import AuthModal from "./shared/components/AuthModal";
 import PageLayout from "./shared/components/PageLayOut";
+import PostLoginRedirect from "./shared/components/PostLoginRedirect";
 import ScrollToTop from "./shared/components/ScrollToTop";
 import { appRoutes } from "./shared/constants/routes";
 
@@ -18,6 +19,8 @@ function App() {
       <AuthModal />
 
       <ScrollToTop />
+
+      <PostLoginRedirect />
 
       <Routes>
         {/* Routes with Header and Footer */}

@@ -3,12 +3,13 @@ import JSONFile from "@/json/ledger.json";
 import { getFixtureFileUrl } from "@/shared/fixtures";
 
 const jsonData = JSONFile as GlobalState["data"];
-const getIPFsPubAddr = () => {
+// Dev reads public files from a path-style gateway; test and prod keep the per-CID subdomain.
+const getIPFsPubUrl = (cid: string) => {
   return jsonData?.env === "DEVELOPMENT"
-    ? ".ipfs.pub.dev.filedgr.network/#/home"
+    ? `https://ipfs.filedgr.network/ipfs/${cid}`
     : jsonData?.env === "TESTNET"
-      ? ".ipfs.pub.test.filedgr.network/#/home"
-      : ".ipfs.pub.filedgr.network/#/home";
+      ? `https://${cid}.ipfs.pub.test.filedgr.network/#/home`
+      : `https://${cid}.ipfs.pub.filedgr.network/#/home`;
 };
 const getIPFsPrivAddr = () => {
   return jsonData?.env === "DEVELOPMENT"
@@ -19,7 +20,7 @@ const getIPFsPrivAddr = () => {
 };
 
 export const getIPFSIMGAddr = (cid: string) => {
-  return getFixtureFileUrl(cid) ?? `https://${cid}${getIPFsPubAddr()}`;
+  return getFixtureFileUrl(cid) ?? getIPFsPubUrl(cid);
 };
 export const getIPFSIMGAddrPrivate = (cid: string) => {
   return getFixtureFileUrl(cid) ?? `https://${cid}${getIPFsPrivAddr()}`;
